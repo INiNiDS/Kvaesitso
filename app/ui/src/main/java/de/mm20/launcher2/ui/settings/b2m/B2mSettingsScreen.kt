@@ -34,7 +34,7 @@ import de.mm20.launcher2.ui.component.preferences.SwitchPreference
 import de.mm20.launcher2.ui.component.preferences.TextPreference
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import kotlinx.serialization.Serializable
-import java.text.DateFormat
+import android.text.format.DateFormat
 import java.util.Date
 
 @Serializable

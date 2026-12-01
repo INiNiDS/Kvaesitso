@@ -35,7 +35,7 @@ import de.mm20.launcher2.b2m.B2mSync
 import de.mm20.launcher2.b2m.B2mWebActivity
 import de.mm20.launcher2.ui.R
 import org.koin.compose.koinInject
-import java.text.DateFormat
+import android.text.format.DateFormat
 import java.util.Date
 
 /**
