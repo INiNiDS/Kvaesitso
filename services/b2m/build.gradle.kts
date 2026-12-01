@@ -58,6 +58,7 @@ dependencies {
     implementation(libs.coil.core)
     implementation(libs.coil.svg)
 
+    implementation(project(":core:base"))
     implementation(project(":core:preferences"))
     implementation(project(":data:themes"))
     implementation(project(":libs:material-color-utilities"))
