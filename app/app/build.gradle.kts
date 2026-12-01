@@ -130,6 +130,7 @@ dependencies {
     implementation(libs.koin.android)
 
     implementation(project(":services:accounts"))
+    implementation(project(":services:b2m"))
     implementation(project(":data:applications"))
     implementation(project(":data:appshortcuts"))
     implementation(project(":core:applock"))

@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.UUID
 
 class ColorsRepository(
@@ -46,6 +47,18 @@ class ColorsRepository(
         scope.launch {
             database.themeDao().updateColors(colors.toEntity())
         }
+    }
+
+    /**
+     * Awaitable variants used when another component (for example the B2M
+     * weekly theme sync) must be sure the row exists before switching to it.
+     */
+    suspend fun createAwait(colors: Colors) = withContext(Dispatchers.IO) {
+        database.themeDao().insertColors(colors.toEntity())
+    }
+
+    suspend fun updateAwait(colors: Colors) = withContext(Dispatchers.IO) {
+        database.themeDao().updateColors(colors.toEntity())
     }
 
 

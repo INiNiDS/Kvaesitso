@@ -43,6 +43,7 @@ import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.ktx.toDp
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.widgets.WidgetColumn
+import de.mm20.launcher2.ui.launcher.widgets.b2m.B2mCard
 import de.mm20.launcher2.ui.launcher.widgets.clock.ClockWidget
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -104,6 +105,10 @@ internal object ClockAndWidgetsHomeComponent : ScaffoldComponent() {
             val bottomPadding by animateDpAsState(
                 if (fillHeight == true && scrollState.value == 0) insets.calculateBottomPadding()
                 else 0.dp
+            )
+
+            B2mCard(
+                modifier = Modifier.padding(bottom = 12.dp),
             )
 
             ClockWidget(

@@ -9,6 +9,9 @@ import de.mm20.launcher2.applications.applicationsModule
 import de.mm20.launcher2.appshortcuts.appShortcutsModule
 import de.mm20.launcher2.applock.appLockModule
 import de.mm20.launcher2.backup.backupModule
+import de.mm20.launcher2.b2m.b2mModule
+import de.mm20.launcher2.b2m.B2mConfigStore
+import de.mm20.launcher2.b2m.B2mScheduler
 import de.mm20.launcher2.badges.badgesModule
 import de.mm20.launcher2.calculator.calculatorModule
 import de.mm20.launcher2.calendar.calendarModule
@@ -98,12 +101,18 @@ class LauncherApplication : Application(), CoroutineScope, ImageLoaderFactory {
                     dataPluginsModule,
                     servicesPluginsModule,
                     backupModule,
+                    b2mModule,
                     devicePoseModule,
                     profilesModule,
                     i18nDataModule,
                     feedModule,
                 )
             )
+        }
+
+        B2mScheduler.ensureScheduled(this)
+        if (B2mConfigStore(this).current().configured) {
+            B2mScheduler.scheduleImmediate(this)
         }
     }
 

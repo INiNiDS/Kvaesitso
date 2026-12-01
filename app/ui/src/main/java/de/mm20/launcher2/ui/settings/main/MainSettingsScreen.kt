@@ -10,6 +10,7 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.about.AboutSettingsRoute
 import de.mm20.launcher2.ui.settings.appearance.AppearanceSettingsRoute
+import de.mm20.launcher2.ui.settings.b2m.B2mSettingsRoute
 import de.mm20.launcher2.ui.settings.backup.BackupSettingsRoute
 import de.mm20.launcher2.ui.settings.debug.DebugSettingsRoute
 import de.mm20.launcher2.ui.settings.gestures.GesturesSettingsRoute
@@ -78,6 +79,14 @@ fun MainSettingsScreen() {
                     summary = stringResource(id = R.string.preference_screen_integrations_summary),
                     onClick = {
                         backStack.add(IntegrationsSettingsRoute)
+                    }
+                )
+                Preference(
+                    icon = R.drawable.bolt_24px,
+                    title = "B2M super app",
+                    summary = "Server sync, weekly theme, focus lock, notifications and silent updates",
+                    onClick = {
+                        backStack.add(B2mSettingsRoute)
                     }
                 )
                 Preference(

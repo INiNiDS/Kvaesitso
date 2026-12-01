@@ -50,6 +50,10 @@ import de.mm20.launcher2.ui.settings.appearance.ExportThemeSettingsRoute
 import de.mm20.launcher2.ui.settings.appearance.ExportThemeSettingsScreen
 import de.mm20.launcher2.ui.settings.appearance.ImportThemeSettingsRoute
 import de.mm20.launcher2.ui.settings.appearance.ImportThemeSettingsScreen
+import de.mm20.launcher2.ui.settings.b2m.B2mBlockedAppsRoute
+import de.mm20.launcher2.ui.settings.b2m.B2mBlockedAppsScreen
+import de.mm20.launcher2.ui.settings.b2m.B2mSettingsRoute
+import de.mm20.launcher2.ui.settings.b2m.B2mSettingsScreen
 import de.mm20.launcher2.ui.settings.apps.AppSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.apps.AppSearchSettingsScreen
 import de.mm20.launcher2.ui.settings.appshortcuts.AppShortcutsSettingsRoute
@@ -321,6 +325,12 @@ class SettingsActivity : BaseActivity() {
             }
             entry<BackupSettingsRoute> {
                 BackupSettingsScreen()
+            }
+            entry<B2mSettingsRoute> {
+                B2mSettingsScreen()
+            }
+            entry<B2mBlockedAppsRoute> {
+                B2mBlockedAppsScreen()
             }
             entry<CrashReporterRoute> {
                 CrashReporterScreen()

@@ -47,6 +47,7 @@ include(":data:searchable")
 include(":data:plugins")
 
 include(":services:accounts")
+include(":services:b2m")
 include(":services:tags")
 include(":services:search")
 include(":services:badges")
