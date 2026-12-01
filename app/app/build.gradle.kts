@@ -38,9 +38,15 @@ android {
         signingConfig = signingConfigs.getByName("debug")
     }
 
+    // CI decodes the release keystore into $RUNNER_TEMP/keystore/keystore.jks.
+    // Outside CI the file does not exist and release builds keep the upstream
+    // debug signing fallback instead of failing at configuration time.
+    val ciKeystore = System.getenv("RUNNER_TEMP")?.let { file("$it/keystore/keystore.jks") }
+    val hasCiKeystore = ciKeystore?.exists() == true
+
     signingConfigs {
         create("gh-actions") {
-            storeFile = file("${System.getenv("RUNNER_TEMP")}/keystore/keystore.jks")
+            storeFile = ciKeystore
             storePassword = System.getenv("KEYSTORE_PASSWORD")
             keyAlias = System.getenv("SIGNING_KEY_ALIAS")
             keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
@@ -49,6 +55,9 @@ android {
 
     buildTypes {
         release {
+            if (hasCiKeystore) {
+                signingConfig = signingConfigs.getByName("gh-actions")
+            }
             applicationIdSuffix = ".release"
             isMinifyEnabled = true
             isShrinkResources = true
