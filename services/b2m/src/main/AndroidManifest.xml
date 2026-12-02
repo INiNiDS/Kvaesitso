@@ -13,6 +13,7 @@
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:enableOnBackInvokedCallback="false"
             android:exported="false"
+            android:hardwareAccelerated="true"
             android:label="B2M"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
 

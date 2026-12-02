@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
@@ -25,6 +26,7 @@ class B2mWebActivity : Activity() {
     private var token: String = ""
 
     @SuppressLint("SetJavaScriptEnabled")
+    @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val store = B2mConfigStore(this)
@@ -46,15 +48,25 @@ class B2mWebActivity : Activity() {
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT,
         )
+        // Render the interface on the GPU instead of the software canvas.
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        // Keep the WebView renderer alive while the user is reading a long page.
+        webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false)
         webView.settings.apply {
             javaScriptEnabled = true
+            // Persistent HTML5 storage and IndexedDB for the B2M session.
             domStorageEnabled = true
             databaseEnabled = true
+            // The modern equivalent of the old RenderPriority.HIGH hint.
+            setRenderPriority(WebSettings.RenderPriority.HIGH)
+            offscreenPreRaster = true
             allowFileAccess = false
             allowContentAccess = false
             loadWithOverviewMode = true
             useWideViewPort = true
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+            // Reuse the HTTP cache between launches; fall back to network when
+            // the page is stale.
             cacheMode = WebSettings.LOAD_DEFAULT
             userAgentString = "$userAgentString B2MLauncher"
         }
